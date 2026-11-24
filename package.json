@@ -1,7 +1,11 @@
 {
   "dependencies": {
     "argon2": "^0.44.0",
+    "dotenv": "^18.0.10",
     "mysql2": "^3.22.3",
     "socket.io": "^4.8.3"
+  },
+  "allowScripts": {
+    "argon2@0.44.0": true
   }
 }

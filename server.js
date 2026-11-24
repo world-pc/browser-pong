@@ -1,10 +1,12 @@
+require('dotenv').config();
+
 const http = require('http');
 const {Server} = require('socket.io');
 const fs = require('fs');
 const argon2 = require('argon2');
 const crypto = require('crypto');
 const mysql = require('mysql2/promise');
-const bot = require('./bot.js')
+const bot = require('./bot.js');
 
 const sessions = {};
 const connected_users = {}; // {socket id: username}
@@ -35,8 +37,9 @@ async function main() {
     //let's connect to the mysql user database
     conn = await mysql.createConnection({
         host: 'localhost',
-        user: 'librarian',
-        database: 'my_user_db'
+        user: process.env.db_username,
+	password: process.env.db_password,
+        database: 'browser_pong'
     });
 
     //this will serve the login webpage or game webpage depending on user authentication
@@ -288,7 +291,7 @@ async function main() {
         });
     });
 
-    server.listen(3000);
+    server.listen(3000, '0.0.0.0');
     setInterval(gameLoop, 1000/60);
 }
 
