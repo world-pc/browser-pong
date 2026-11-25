@@ -36,7 +36,7 @@ let io;
 async function main() {
     //let's connect to the mysql user database
     conn = await mysql.createConnection({
-        host: 'localhost',
+        host: '127.0.0.1',
         user: process.env.db_username,
 	password: process.env.db_password,
         database: 'browser_pong'
@@ -316,6 +316,8 @@ function startNewMatch(p1_sid, p2_sid) {
     matches.push(new Match(p1_sid, p2_sid));
 }
 
+const INIT_VEL = 0.06;
+
 class Match {
     constructor(p1_sid, p2_sid) {
         this.p1_sid = p1_sid;
@@ -329,17 +331,17 @@ class Match {
 
         //randomize which side ball is served to and y-velocity direction
         if(Math.round(Math.random()) == 1) {
-            this.ball_vx = 0.03;
+            this.ball_vx = INIT_VEL;
         }
         else {
-            this.ball_vx = -0.03;
+            this.ball_vx = -INIT_VEL;
         }
 
         if(Math.round(Math.random()) == 1) {
-            this.ball_vy = 0.03;
+            this.ball_vy = INIT_VEL;
         }
         else {
-            this.ball_vy = -0.03;
+            this.ball_vy = -INIT_VEL;
         }
 
         this.p1_score = 0;
@@ -360,17 +362,17 @@ class Match {
 
         //randomize x & y velocity trajectories.
         if(Math.round(Math.random()) == 1) {
-            this.ball_vx = 0.03;
+            this.ball_vx = INIT_VEL;
         }
         else {
-            this.ball_vx = -0.03;
+            this.ball_vx = -INIT_VEL;
         }
 
         if(Math.round(Math.random()) == 1) {
-            this.ball_vy = 0.03;
+            this.ball_vy = INIT_VEL;
         }
         else {
-            this.ball_vy = -0.03;
+            this.ball_vy = -INIT_VEL;
         }
     }
 
