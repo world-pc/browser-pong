@@ -361,19 +361,8 @@ class Match {
         this.ball_colls = 0;
 
         //randomize x & y velocity trajectories.
-        if(Math.round(Math.random()) == 1) {
-            this.ball_vx = INIT_VEL;
-        }
-        else {
-            this.ball_vx = -INIT_VEL;
-        }
-
-        if(Math.round(Math.random()) == 1) {
-            this.ball_vy = INIT_VEL;
-        }
-        else {
-            this.ball_vy = -INIT_VEL;
-        }
+        this.ball_vx = Math.round(Math.random()) == 1 ? INIT_VEL : -INIT_VEL;
+        this.ball_vy = Math.round(Math.random()) == 1 ? INIT_VEL : -INIT_VEL;
     }
 
     updateGameState() {
