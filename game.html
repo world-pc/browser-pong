@@ -99,10 +99,10 @@
             color: blue;
         }
         .sid.in_match {
-            background-color: rgba(255, 0, 0, 0.5);
+            color: rgba(255, 0, 0, 0.5);
         }
         .sid.not_in_match {
-            background-color: rgba(0, 255, 0, 1);
+            color: rgba(0, 255, 0, 1);
         }
     </style>
     <script src='/socket.io/socket.io.js'></script>
@@ -128,7 +128,7 @@
             document.getElementById('greeting').innerHTML = 'welcome, '+username+'.';
         });
 
-        socket.on('lobby', (user_dict) => {
+        socket.on('lobby', async (user_dict) => {
             let nu_inner_html = '';
 
             console.log(user_dict);
@@ -138,10 +138,14 @@
             nu_inner_html += '<td class="pong_bot_menu"></td></tr>';
 
             for(let i = 0; i < user_dict.length; i += 1) {
+		const stats_string = await getStatsString(user_dict[i][0]);
+
                 nu_inner_html += '<tr>';
 
                 if(user_dict[i][0] == socket.id) {
-                    nu_inner_html += '<td>'+user_dict[i][1]+'</td>';
+                    nu_inner_html += '<td>';
+                    nu_inner_html += `<div style='font-size: 10px;'>[${stats_string}] ${user_dict[i][1]}</div>`;
+		            nu_inner_html += '</td>';
                 }
                 else {
                     //if the user is in a match
