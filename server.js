@@ -330,19 +330,8 @@ class Match {
         this.ball_y = 0;
 
         //randomize which side ball is served to and y-velocity direction
-        if(Math.round(Math.random()) == 1) {
-            this.ball_vx = INIT_VEL;
-        }
-        else {
-            this.ball_vx = -INIT_VEL;
-        }
-
-        if(Math.round(Math.random()) == 1) {
-            this.ball_vy = INIT_VEL;
-        }
-        else {
-            this.ball_vy = -INIT_VEL;
-        }
+        this.ball_vx = Math.round(Math.random()) == 1 ? INIT_VEL : -INIT_VEL;
+        this.ball_vy = Math.round(Math.random()) == 1 ? INIT_VEL : -INIT_VEL;
 
         this.p1_score = 0;
         this.p2_score = 0;
