@@ -15,3 +15,4 @@ a multiplayer browser pong game written in nodejs.
 * ~~bug: sometimes the submenu on another user doesn't appear.~~
 * ~~bug: THREE isn't loading in chromium incognito windows..~~ 
 * bug: I think the wrong player's getting the win score update.
+* bug fix: update lobby on game start.
