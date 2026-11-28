@@ -36,7 +36,7 @@ let p1_score = 0,
 
 //saves movement states for paddles
 let p1_move_state = 'neutral',
-    p2_move_state = 'netural';
+    p2_move_state = 'neutral';
 
 //paddle rendering stuffs
 const paddle_geo = new THREE.BoxGeometry(0.25, 1, 1);
