@@ -259,7 +259,7 @@
 
         async function getStatsString(target_user) {
 
-            const res = await fetch('/nodejs_pong/get_stats', {
+            const res = await fetch('/pbn/get_stats', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({target_user})
@@ -330,7 +330,7 @@
      <input type='text' id='chat_input_text'></input><button onClick=submitChat()>submit</button>
      </div>
     </center>
-     <script src='/nodejs_pong/game_event_listeners.js'></script>
-     <script src='/nodejs_pong/game_engine.js'></script>
+     <script src='/pbn/game_event_listeners.js'></script>
+     <script src='/pbn/game_engine.js'></script>
   </body>
 </html>

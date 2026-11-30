@@ -41,7 +41,7 @@
                 const username = document.getElementById('username').value;
                 const password = document.getElementById('password').value;
 
-                const res = await fetch('/nodejs_pong/register', {
+                const res = await fetch('/pbn/register', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({username, password})
@@ -67,7 +67,7 @@
                 const username = document.getElementById('username').value;
                 const password = document.getElementById('password').value;
 
-                const res = await fetch('/nodejs_pong/login', {
+                const res = await fetch('/pbn/login', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({username, password})
@@ -75,7 +75,7 @@
 
                 const data = await res.json();
                 if(data.login_successful) {
-                    window.location.href = '/nodejs_pong';
+                    window.location.href = '/pbn';
                 }
                 else {
                     document.getElementById('response_message_div').innerHTML = 'invalid username/password.';

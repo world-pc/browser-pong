@@ -44,7 +44,7 @@ async function main() {
 
     //this will serve the login webpage or game webpage depending on user authentication
     const server = http.createServer((req, res) => {
-        if(req.url === '/nodejs_pong' && req.method === 'GET') {
+        if(req.url === '/pbn' && req.method === 'GET') {
             const cookies = req.headers.cookie;
             console.log(cookies);
             //if user's been authenticated, they get the game page
@@ -61,19 +61,19 @@ async function main() {
             }
         }
 
-        if(req.url === '/nodejs_pong/game_engine.js' && req.method === 'GET') {
+        if(req.url === '/pbn/game_engine.js' && req.method === 'GET') {
             console.log('game_engine.js HIT!');
             res.writeHead(200, {'Content-Type': 'application/javascript'});
             fs.createReadStream('./game_engine.js').pipe(res);
         }
 
-        if(req.url === '/nodejs_pong/game_event_listeners.js' && req.method === 'GET') {
+        if(req.url === '/pbn/game_event_listeners.js' && req.method === 'GET') {
             console.log('game_event_listeners.js HIT!');
             res.writeHead(200, {'Content-Type': 'application/javascript'});
             fs.createReadStream('./game_event_listeners.js').pipe(res);
         }
 
-        if(req.url === '/nodejs_pong/login' && req.method === 'POST') {
+        if(req.url === '/pbn/login' && req.method === 'POST') {
             console.log('login attempt...');
 
             let body = '';
@@ -111,7 +111,7 @@ async function main() {
         }
 
 
-        if(req.url === '/nodejs_pong/register' && req.method === 'POST') {
+        if(req.url === '/pbn/register' && req.method === 'POST') {
             let body = '';
 
             req.on('data', chunk => {body += chunk;});
@@ -148,7 +148,7 @@ async function main() {
             });
         }
 
-        if(req.url === '/nodejs_pong/get_stats' && req.method === 'POST') {
+        if(req.url === '/pbn/get_stats' && req.method === 'POST') {
             let body = '';
             req.on('data', chunk => {body += chunk});
             req.on('end', async () => {
