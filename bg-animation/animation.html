@@ -13,10 +13,40 @@
         </canvas>
 
         <script>
+            class BGPaddle {
+                constructor() {
+                    this.direction = Math.sin(Math.random() * 2 * Math.PI);
+                    this.ypos = 50;
+                }
+
+                updatePosition() {
+                    this.ypos += this.direction;
+                }
+
+                rollDirChange() {
+                    /* change direction paddle's moving in on a coin flip */
+                    if (Math.random() > 0.5) {
+                        this.direction *= -1;
+                    }
+                }
+            }
+
             const qty_in_row = 5,
                   qty_in_col = 5;
             let frame = 0;
-            let direction = 1; // or -1
+            
+            let paddles = [];
+            for (let i = 0; i < qty_in_col; i += 1) {
+                paddles.push([]);
+
+                for (let j = 0; j < qty_in_row; j += 1) {
+                    paddles[paddles.length-1].push([
+                        new BGPaddle(), new BGPaddle()
+                    ]);
+                }
+            }
+
+
             function draw_pong(gcanvas) {
 
                 var ctx = gcanvas.getContext('2d');
@@ -31,13 +61,13 @@
                         //first paddle 
                         ctx.fillStyle = 'black';
                         ctx.fillRect(20 + i*rect.width/qty_in_row,
-                                     5 + 10*Math.sin(2*Math.PI*(frame%100)/100) + j*rect.height/qty_in_col,
+                                     5 + paddles[j][i][0].ypos + j*rect.height/qty_in_col,
                                      15, 60);
 
                         //second paddle
                         ctx.fillStyle = 'black';
                         ctx.fillRect((i+1)*rect.width/qty_in_row - 35,
-                                     10 + 10*Math.sin(2*Math.PI*(frame%100)/100) + j*rect.height/qty_in_col,
+                                     10 + paddles[j][i][1].ypos + j*rect.height/qty_in_col,
                                      15, 60);
 
                         //box around scene
@@ -47,15 +77,18 @@
                             (rect.width/qty_in_row),
                             (rect.height/qty_in_col)
                         );
+
+                        paddles[j][i][0].updatePosition();
+                        paddles[j][i][1].updatePosition();
+
+                        if (frame % 15 == 0) {
+                            paddles[j][i][0].rollDirChange();
+                            paddles[j][i][1].rollDirChange();
+                        }
                     }
                 }
 
-                if (frame % 15 == 0) {
-                    const val = Math.sin(Math.random() * 2 * Math.PI);
-                    direction = val/Math.abs(val);
-                }
-
-                frame += direction;
+                frame += 1;
             }
 
             function loop(gcanvas) {
