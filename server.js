@@ -36,14 +36,19 @@ let io;
 async function main() {
     //let's connect to the mysql user database
     try {
-        conn = await mysql.createConnection({
+        conn = mysql.createPool({
             host: '127.0.0.1',
             user: process.env.db_username,
             password: process.env.db_password,
-            database: 'browser_pong'
+            database: 'browser_pong',
+            waitForConnections: true,
+            connectionLimit: 10,
+            enableKeepAlive: true,
+            keepAliveInitialDelay: 10000
         });
     } catch(err) {
         conn = null;
+        console.error(err);
     }
 
     //this will serve the login webpage or game webpage depending on user authentication
