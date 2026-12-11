@@ -18,10 +18,22 @@
                 justify-content: center;
                 position: relative;
                 background-color: #80A8FF;
+                z-index: 1;
+            }
+            #bg-canvas {
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                display: block;
+                z-index: 0;
             }
         </style>
     </head>
     <body>
+        <canvas id='bg-canvas'>
+        </canvas>
+
         <div class='loginbox'>
             <div style='top: 50px; position: absolute;'> welcome to pong!</div>
             <div>username:<input type='text' id='username'></input></div><br />
@@ -84,6 +96,125 @@
 
             document.getElementById('register_button').addEventListener('click', tryRegister);
             document.getElementById('login_button').addEventListener('click', tryLogin);
+        </script>
+
+        <!-- background animation js stuff -->
+        <script>
+            class BGPaddle {
+                constructor() {
+                    this.direction = Math.sin(Math.random() * 2 * Math.PI);
+                    this.ypos = 50;
+                }
+
+                updatePosition() {
+                    this.ypos += this.direction;
+                }
+
+                rollDirChange() {
+                    /* change direction paddle's moving in on a coin flip */
+                    if (Math.random() > 0.5) {
+                        this.direction *= -1;
+                    }
+                }
+            }
+
+            const qty_in_row = 5,
+                  qty_in_col = 5;
+            let frame = 0;
+            
+            let paddles = [];
+            for (let i = 0; i < qty_in_col; i += 1) {
+                paddles.push([]);
+
+                for (let j = 0; j < qty_in_row; j += 1) {
+                    paddles[paddles.length-1].push([
+                        new BGPaddle(), new BGPaddle()
+                    ]);
+                }
+            }
+
+
+            function draw_pong(gcanvas) {
+
+                var ctx = gcanvas.getContext('2d');
+                ctx.clearRect(0, 0, gcanvas.width, gcanvas.height);
+
+                var rect = gcanvas.getBoundingClientRect();
+
+                //draw each scene
+                for (let i = 0; i < qty_in_row; i += 1) {
+                    for (let j = 0; j < qty_in_col; j += 1) {
+
+                        //first paddle 
+                        ctx.fillStyle = 'black';
+                        ctx.fillRect(20 + i*rect.width/qty_in_row,
+                                     5 + paddles[j][i][0].ypos + j*rect.height/qty_in_col,
+                                     15, 60);
+
+                        //second paddle
+                        ctx.fillStyle = 'black';
+                        ctx.fillRect((i+1)*rect.width/qty_in_row - 35,
+                                     10 + paddles[j][i][1].ypos + j*rect.height/qty_in_col,
+                                     15, 60);
+
+                        //box around scene
+                        ctx.strokeRect(
+                            (rect.width/qty_in_row)*i, 
+                            (rect.height/qty_in_col)*j,
+                            (rect.width/qty_in_row),
+                            (rect.height/qty_in_col)
+                        );
+
+                        paddles[j][i][0].updatePosition();
+                        paddles[j][i][1].updatePosition();
+
+                        if (frame % 15 == 0) {
+                            paddles[j][i][0].rollDirChange();
+                            paddles[j][i][1].rollDirChange();
+                        }
+                    }
+                }
+
+                frame += 1;
+            }
+
+            function loop(gcanvas) {
+                var ctx = gcanvas.getContext('2d');
+                ctx.clearRect(0, 0, gcanvas.width, gcanvas.height);
+
+                //draw the background pong games
+                const loop_interval = setInterval(draw_pong, 100, gcanvas);
+            }
+
+            function resize(gcanvas) {
+                const ctx = gcanvas.getContext('2d');
+                const dpr = window.devicePixelRatio || 1;
+                const rect = gcanvas.getBoundingClientRect();
+
+                gcanvas.width = Math.round(rect.width * dpr);
+                gcanvas.height = Math.round(rect.height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function main() {
+                var canvas = document.getElementById('bg-canvas'),
+                    context = canvas.getContext('2d');
+
+                var cwidth = canvas.width,
+                    cheight = canvas.height;
+
+                const observer = new ResizeObserver((entries) => {
+                    for (const entry of entries) {
+                        resize(entry.target);
+                    }
+                });
+
+                observer.observe(document.getElementById('bg-canvas'));
+
+                loop(canvas);
+            }
+
+            main();
         </script>
     </body>
 </html>
