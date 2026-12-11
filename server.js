@@ -35,12 +35,16 @@ let io;
 
 async function main() {
     //let's connect to the mysql user database
-    conn = await mysql.createConnection({
-        host: '127.0.0.1',
-        user: process.env.db_username,
-	password: process.env.db_password,
-        database: 'browser_pong'
-    });
+    try {
+        conn = await mysql.createConnection({
+            host: '127.0.0.1',
+            user: process.env.db_username,
+            password: process.env.db_password,
+            database: 'browser_pong'
+        });
+    } catch(err) {
+        conn = null;
+    }
 
     //this will serve the login webpage or game webpage depending on user authentication
     const server = http.createServer((req, res) => {
