@@ -351,6 +351,35 @@ class Match {
         this.ball_colls = 0;
     }
 
+    function isGameOver() {
+        if(this.p1_score >= 5) {
+            io.to(this.p1_sid).emit('gameover', {victor: 'you'});
+            io.to(this.p2_sid).emit('gameover', {victor: 'opp'});
+            this.ball_x = 0;
+            this.ball_y = 0;
+            this.ball_vx = 0;
+            this.ball_vy = 0;
+
+            addAWin(connected_users[this.p1_sid], conn);
+            addALoss(connected_users[this.p2_sid], conn);
+
+            matches = matches.filter(item => item !== this);
+        }
+        else if(this.p2_score >= 5) {
+            io.to(this.p1_sid).emit('gameover', {victor: 'opp'});
+            io.to(this.p2_sid).emit('gameover', {victor: 'you'});
+            this.ball_x = 0;
+            this.ball_y = 0;
+            this.ball_vx = 0;
+            this.ball_vy = 0;
+
+            addAWin(connected_users[this.p1_sid], conn);
+            addALoss(connected_users[this.p2_sid], conn);
+
+            matches = matches.filter(item => item !== this);
+        }
+    }
+
     resetBallAndPaddles() {
         this.ball_x = 0;
         this.ball_y = 0;
@@ -381,32 +410,7 @@ class Match {
         }
 
         //check for gameover
-        if(this.p1_score >= 5) {
-            io.to(this.p1_sid).emit('gameover', {victor: 'you'});
-            io.to(this.p2_sid).emit('gameover', {victor: 'opp'});
-            this.ball_x = 0;
-            this.ball_y = 0;
-            this.ball_vx = 0;
-            this.ball_vy = 0;
-
-            addAWin(connected_users[this.p1_sid], conn);
-            addALoss(connected_users[this.p2_sid], conn);
-
-            matches = matches.filter(item => item !== this);
-        }
-        else if(this.p2_score >= 5) {
-            io.to(this.p1_sid).emit('gameover', {victor: 'opp'});
-            io.to(this.p2_sid).emit('gameover', {victor: 'you'});
-            this.ball_x = 0;
-            this.ball_y = 0;
-            this.ball_vx = 0;
-            this.ball_vy = 0;
-
-            addAWin(connected_users[this.p1_sid], conn);
-            addALoss(connected_users[this.p2_sid], conn);
-
-            matches = matches.filter(item => item !== this);
-        }
+        isGameOver();
 
         //update velocity after so many paddle-ball collisions
         if((this.ball_colls + 1)%4 == 0) {
