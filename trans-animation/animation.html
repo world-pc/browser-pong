@@ -13,8 +13,46 @@
         </canvas>
         
         <script>
+            let grid = new Array(100).fill(0);
+            
+            function permute(garray) {
+                /* permute given array using Heap's algorithm */
+            }
+
+            let fill_order;
+            function gen_fill_order() {
+                //populate fill order with 0..99
+                for(int i = 0; i < 100; i += 1) {
+                    fill_order.push(i);
+                }
+
+                //permute fill order
+            }
+
+            function draw(gcanvas) {
+                let ctx = gcanvas.getContext('2d');
+                ctx.clearRect(0, 0, gcanvas.width, gcanvas.height);
+
+                //fill in one grid cell at a time
+                while (true) {
+                    let fill_index = Math.round(Math.random() * 100);
+                    if (grid[fill_index] == 0) {
+                        grid[fill_index] = 1;
+                        break;
+                    }
+                }
+            }
+
+            function loop(gcanvas) {
+                const loop_interval = setInterval(draw, 100, gcanvas);
+            }
+
             function main() {
                 var canvas = document.getElementById('trans-canvas');
+
+                gen_fill_order();
+
+                loop(canvas);
             }
         </script>
     </body>
