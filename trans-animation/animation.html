@@ -13,6 +13,9 @@
         </canvas>
         
         <script>
+
+            const T_GRID_DIM = 100.
+                  T_INC = 200; //number of grid tiles to fill in at a time.
             
             function permute(garray) {
                 /* permute given array using Fisher-Yates shuffle algorithm */
@@ -28,8 +31,7 @@
             function gen_fill_order() {
                 let fill_order = [];
 
-                //populate fill order with 0..99
-                for(let i = 0; i < 100; i += 1) {
+                for(let i = 0; i < T_GRID_DIM*T_GRID_DIM; i += 1) {
                     fill_order.push(i);
                 }
 
@@ -39,11 +41,13 @@
                 return fill_order;
             }
 
-            let grid = new Array(100).fill(0);
+            let grid = new Array(T_GRID_DIM*T_GRID_DIM).fill(0);
             function draw(gcanvas, f_order, f_index) {
 
                 // update grid
-                grid[f_order[f_index]] = 1;
+                for (let i = 0; i + f_index < f_order.length && i < T_INC; i += 1) {
+                    grid[f_order[f_index+i]] = 1;
+                }
 
                 let ctx = gcanvas.getContext('2d');
                 ctx.clearRect(0, 0, gcanvas.width, gcanvas.height);
@@ -51,23 +55,23 @@
                 let rect = gcanvas;
 
                 for (let i = 0; i < grid.length; i += 1) {
-                    const rowi = Math.floor(i / 10),
-                          coli = i % 10;
+                    const rowi = Math.floor(i / T_GRID_DIM),
+                          coli = i % T_GRID_DIM;
 
-                    const rowpx = rowi * rect.height / 10,
-                          colpx = coli * rect.width / 10;
-
-                    ctx.strokeRect(colpx, rowpx,
-                                   rect.width / 10,
-                                   rect.height / 10);
+                    const rowpx = rowi * rect.height / T_GRID_DIM,
+                          colpx = coli * rect.width / T_GRID_DIM;
 
                     if (grid[i] == 1) {
                         ctx.fillRect(colpx, rowpx,
-                        rect.width / 10, rect.height/10);
+                        rect.width / T_GRID_DIM, rect.height/T_GRID_DIM);
                     }
                 }
 
-                setTimeout(draw, 100, gcanvas, f_order, f_index+1);
+                if (f_index < f_order.length) {
+                    setTimeout(draw, 25, gcanvas, f_order, f_index+T_INC);
+                }
+                else {
+                }
             }
 
             function loop(gcanvas, f_order, f_index) {
