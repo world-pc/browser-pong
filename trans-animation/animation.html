@@ -15,7 +15,14 @@
         <script>
             
             function permute(garray) {
-                /* permute given array using Heap's algorithm */
+                /* permute given array using Fisher-Yates shuffle algorithm */
+                for (let i = garray.length-1; i > 0; i -= 1) {
+                    let ri = Math.floor(Math.random()*(i+1)); //double check this rng
+
+                    let tmp = garray[ri];
+                    garray[ri] = garray[i];
+                    garray[i] = tmp;
+                }
             }
 
             function gen_fill_order() {
