@@ -351,7 +351,7 @@ class Match {
         this.ball_colls = 0;
     }
 
-    function isGameOver() {
+    isGameOver() {
         if(this.p1_score >= 5) {
             io.to(this.p1_sid).emit('gameover', {victor: 'you'});
             io.to(this.p2_sid).emit('gameover', {victor: 'opp'});
