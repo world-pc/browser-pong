@@ -463,26 +463,18 @@ class Match {
                                           this.p2_pos, 1);
 
             if(bot_ms == 'up') {
-                if(this.p2_pos < 4.5) {
-                    this.p2_pos += 0.1;
-                }
+                this.p2_pos += (this.p2_pos < 4.5) ? 0.1 : 0;
             }
             else if(bot_ms == 'down') {
-                if(this.p2_pos > -4.5) {
-                    this.p2_pos -= 0.1;
-                }
+                this.p2_pos -= (this.p2_pos > -4.5) ? 0.1 : 0;
             }
         }
         else {
             if(this.p2_move_state == 'up') {
-                if(this.p2_pos < 4.5) {
-                    this.p2_pos += 0.1;
-                }
+                this.p2_pos += (this.p2_pos < 4.5) ? 0.1 : 0;
             }
             else if(this.p2_move_state == 'down') {
-                if(this.p2_pos > -4.5) {
-                    this.p2_pos -= 0.1;
-                }
+                this.p2_pos -= (this.p2_pos > -4.5) ? 0.1 : 0;
             }
         }
     }
