@@ -410,7 +410,7 @@ class Match {
         }
 
         //check for gameover
-        isGameOver();
+        this.isGameOver();
 
         //update velocity after so many paddle-ball collisions
         if((this.ball_colls + 1)%4 == 0) {
