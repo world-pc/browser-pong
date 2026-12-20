@@ -300,7 +300,7 @@ async function main() {
         });
     });
 
-    server.listen(3000, '0.0.0.0');
+    server.listen(Number(process.env.listen_port), '0.0.0.0');
     setInterval(gameLoop, 1000/60);
 }
 
