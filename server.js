@@ -167,8 +167,13 @@ async function main() {
                 console.log('stat string info!');
                 console.log(rows);
 
-                res.writeHead(200, {'Content-Type': 'application/json'});
-                res.end(JSON.stringify({stat_string: rows[0].wins + 'W / ' + rows[0].losses + 'L'}));
+                if(rows.length != 0) {
+                    res.writeHead(200, {'Content-Type': 'application/json'});
+                    res.end(JSON.stringify({stat_string: rows[0].wins + 'W / ' + rows[0].losses + 'L'}));
+                }
+                else {
+                    console.log('couldnt get any stats info...');
+                }
             });
         }
 
