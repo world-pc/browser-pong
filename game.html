@@ -44,11 +44,32 @@
             font-family: monospace;
         }
         #instructions_link {
+            background-color: #BFBFBF;
+            border-radius: 10px;
+            border: 1px solid black;
+            padding: 5px;
+
             cursor: pointer;
             text-align: left;
+
+            display: inline-block;
         }
         #instructions_link:hover {
             color: #0000FF;
+        }
+        #logout_button {
+            background-color: #BFBFBF;
+            border-radius: 10px;
+            border: 1px solid black;
+            padding: 5px;
+
+            cursor: pointer;
+            text-align: right;
+
+            display: inline-block;
+        }
+        #logout_button:hover {
+            color: blue;
         }
         .wholecontainer {
             background-color: #ADEBB3;
@@ -313,7 +334,10 @@
     </div>
      <div class='backdrop'></div>
      <div class='wholecontainer'>
-         <div id='instructions_link'>click here for instructions.</div>
+         <div style='display: flex; justify-content: space-between'>
+             <div id='instructions_link'>click here for instructions.</div>
+             <div id='logout_button'>logout</div>
+         </div>
      <div id='greeting'></div>
      <div class='container'>
         <div class='child' id='lobby'>
